@@ -658,6 +658,7 @@
           <a class="tab-link" data-tab="merch" href="#/merch">Merch</a>
           <a class="tab-link" data-tab="contact" href="#/contact">Contact</a>
           <a class="tab-link" data-tab="sponsor" href="#/sponsor">Sponsor</a>
+          <a class="tab-link" data-tab="downloads" href="#/downloads">Free Downloads</a>
           <a class="btn btn-red btn-sm nav-sub" style="margin-left:8px" href="https://www.youtube.com/@BYOBPodcasts?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
         </nav>
       </div>
@@ -1861,6 +1862,108 @@
       </section>
 
       <div class="wrap teaser-wrap"><a class="next-teaser" href="#/contact"><span class="nt-label">Next up</span><span class="nt-text">Just got a question instead? Ask the lads</span><span class="nt-arrow">&rarr;</span></a></div>
+
+      </div>
+
+<div class="page" data-page="downloads">
+<div class="stripe" aria-hidden="true"></div>
+
+      <!-- FREE DOWNLOADS -->
+      <section style="padding-top:54px">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Free <span class="red">Downloads</span></h2>
+            <div class="spacer"></div>
+            <p>On the house. Pop your email in and the downloads unlock — straight away, no cost, no catch beyond the odd email from the show.</p>
+          </div>
+
+          <div id="dl-gate" class="signin-panel">
+            <div class="signin-head">
+              <h2>Unlock The <span class="red">Freebies</span></h2>
+              <p>Tell us where to send the show news and the downloads are yours — the theme tune and both wallpapers.</p>
+            </div>
+            <form id="dl-form">
+              <input type="hidden" name="_subject" value="New free download — B.Y.O.B website" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+              <div class="field">
+                <label for="dl-name">Your name (optional)</label>
+                <input id="dl-name" name="name" type="text" autocomplete="name" placeholder="What do we call you?" />
+              </div>
+              <div class="field">
+                <label for="dl-email">Email address</label>
+                <input id="dl-email" name="email" type="email" required autocomplete="email" placeholder="So we can send you show news and new freebies" />
+              </div>
+              <button class="btn btn-red" id="dl-submit" type="submit" style="width:100%">Unlock my downloads</button>
+              <p class="form-note">Your email goes to the B.Y.O.B inbox. We only use it for show news and new freebies — no spam, and we never sell details on. B.Y.O.B Podcast is an 18+ show.</p>
+            </form>
+          </div>
+
+          <div id="dl-unlocked" style="display:none">
+            <p class="about-lead"><strong>You&rsquo;re in.</strong> Grab them below — and keep an ear out for the theme tune at the top of every episode, Sundays 8pm UK.</p>
+            <div class="pillars" style="margin-top:0">
+              <div class="pillar">
+                <div class="pillar-tag">MP3</div>
+                <h3>The Theme Tune</h3>
+                <p>Bagpipe blues rock — the full B.Y.O.B theme, the way you hear it on the show. Yours to keep.</p>
+                <button class="btn btn-red" id="dl-theme" type="button">Download the theme tune</button>
+              </div>
+              <div class="pillar">
+                <div class="pillar-tag">Wallpaper</div>
+                <h3>Phone Wallpaper</h3>
+                <p>The lads and the winged skull, sized for your phone — 1080 &times; 1920.</p>
+                <a class="btn btn-red" href="byob-wallpaper-phone.jpg" download="BYOB-Phone-Wallpaper.jpg">Download phone wallpaper</a>
+              </div>
+              <div class="pillar">
+                <div class="pillar-tag">Wallpaper</div>
+                <h3>Desktop Wallpaper</h3>
+                <p>The same artwork sized for your computer — 1920 &times; 1080.</p>
+                <a class="btn btn-red" href="byob-wallpaper-desktop.jpg" download="BYOB-Desktop-Wallpaper.jpg">Download desktop wallpaper</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+      <script>
+      (function(){
+        var form = document.getElementById('dl-form');
+        if (form) {
+          form.addEventListener('submit', function(e){
+            e.preventDefault();
+            var btn = document.getElementById('dl-submit');
+            if (btn) { btn.disabled = true; btn.textContent = 'Unlocking\u2026'; }
+            function unlock(){
+              var gate = document.getElementById('dl-gate');
+              var open = document.getElementById('dl-unlocked');
+              if (gate) gate.style.display = 'none';
+              if (open) open.style.display = 'block';
+            }
+            try {
+              fetch('https://formsubmit.co/ajax/byobpodcasts@gmail.com', { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } }).then(unlock).catch(unlock);
+            } catch (err) { unlock(); }
+          });
+        }
+        var themeBtn = document.getElementById('dl-theme');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function(){
+            var audio = document.getElementById('theme-audio');
+            if (!audio || !audio.src) return;
+            function save(href){
+              var link = document.createElement('a');
+              link.href = href;
+              link.download = 'BYOB-Theme-Tune.mp3';
+              document.body.appendChild(link);
+              link.click();
+              link.remove();
+            }
+            if (audio.src.indexOf('data:') === 0) {
+              fetch(audio.src).then(function(r){ return r.blob(); }).then(function(b){ save(URL.createObjectURL(b)); }).catch(function(){ save(audio.src); });
+            } else { save(audio.src); }
+          });
+        }
+      })();
+      </script>
 
       </div>
     </main>
