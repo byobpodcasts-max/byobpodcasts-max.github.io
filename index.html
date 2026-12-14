@@ -285,6 +285,11 @@
         border:2px dashed #8a6d14;border-radius:10px;padding:8px 18px;background:rgba(0,0,0,.35);
       }
       .copy-msg{font-size:14px;color:var(--amber);min-height:20px;width:100%}
+      .deal + .deal{margin-top:14px}
+      .deal h3 a{color:inherit;text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:4px}
+      .deals-title{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:30px;margin:38px 0 0;letter-spacing:.01em}
+      .b-code{font-size:15px;color:var(--muted)}
+      .b-code b{color:var(--amber);letter-spacing:.08em}
 
       /* about / format */
       .hosts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:34px}
@@ -697,6 +702,50 @@
         </div>
       </section>
 
+      <!-- VIEWER DEALS -->
+      <section style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Viewer <span class="red">Deals</span></h2>
+            <div class="spacer"></div>
+            <p>Discount codes from the brands behind the bottles, set up for B.Y.O.B listeners. Use them at checkout — and tell them the lads sent you.</p>
+          </div>
+          <div class="deal">
+            <div>
+              <h3><a href="https://45houndblack.com" target="_blank" rel="noopener sponsored">Shenanigans Runny Honey</a> — 10% off</h3>
+              <p>From 45 Hound Black, as featured on the show. 10% off with the B.Y.O.B code at checkout.</p>
+            </div>
+            <div class="code-box">
+              <span class="code">45HB10</span>
+              <button class="btn btn-amber btn-sm" data-copy-code type="button">Copy code</button>
+              <span class="copy-msg" data-copy-msg aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="deal">
+            <div>
+              <h3><a href="https://pullthepinspirits.com" target="_blank" rel="noopener sponsored">Pull The Pin</a> — 20% off everything</h3>
+              <p>20% off all products at Pull The Pin with the B.Y.O.B code.</p>
+            </div>
+            <div class="code-box">
+              <span class="code">BYOB20</span>
+              <button class="btn btn-amber btn-sm" data-copy-code type="button">Copy code</button>
+              <span class="copy-msg" data-copy-msg aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="deal">
+            <div>
+              <h3><a href="https://stardustspirits.co.uk" target="_blank" rel="noopener sponsored">Stardust Spirits</a> — 10% off</h3>
+              <p>10% off at checkout at Stardust Spirits with the B.Y.O.B code.</p>
+            </div>
+            <div class="code-box">
+              <span class="code">BYOB</span>
+              <button class="btn btn-amber btn-sm" data-copy-code type="button">Copy code</button>
+              <span class="copy-msg" data-copy-msg aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <div class="wrap teaser-wrap"><a class="next-teaser" href="#/episodes"><span class="nt-label">Next up</span><span class="nt-text">Start Here — the episodes that built the channel</span><span class="nt-arrow">&rarr;</span></a></div>
 <!-- FINAL CTA -->
       <div class="final-cta">
@@ -835,15 +884,38 @@
           </div>
           <p class="scale-note">Scores are given live on camera in every episode — watch the pours happen and argue with us in the comments.</p>
 
+          <h3 class="deals-title">Viewer deals</h3>
           <div class="deal">
             <div>
-              <h3>Viewer deal: Shenanigans Runny Honey</h3>
-              <p>As featured on the show. Use the B.Y.O.B code at checkout — and tell them the lads sent you.</p>
+              <h3><a href="https://45houndblack.com" target="_blank" rel="noopener sponsored">Shenanigans Runny Honey</a> — 10% off</h3>
+              <p>From 45 Hound Black, as featured on the show. 10% off with the B.Y.O.B code at checkout — and tell them the lads sent you.</p>
             </div>
             <div class="code-box">
               <span class="code" id="deal-code">45HB10</span>
               <button class="btn btn-amber btn-sm" id="copy-btn" data-copy-code type="button">Copy code</button>
               <span class="copy-msg" id="copy-msg" data-copy-msg aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="deal">
+            <div>
+              <h3><a href="https://pullthepinspirits.com" target="_blank" rel="noopener sponsored">Pull The Pin</a> — 20% off everything</h3>
+              <p>20% off all products at Pull The Pin with the B.Y.O.B code.</p>
+            </div>
+            <div class="code-box">
+              <span class="code">BYOB20</span>
+              <button class="btn btn-amber btn-sm" data-copy-code type="button">Copy code</button>
+              <span class="copy-msg" data-copy-msg aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="deal">
+            <div>
+              <h3><a href="https://stardustspirits.co.uk" target="_blank" rel="noopener sponsored">Stardust Spirits</a> — 10% off</h3>
+              <p>10% off at checkout at Stardust Spirits with the B.Y.O.B code.</p>
+            </div>
+            <div class="code-box">
+              <span class="code">BYOB</span>
+              <button class="btn btn-amber btn-sm" data-copy-code type="button">Copy code</button>
+              <span class="copy-msg" data-copy-msg aria-live="polite"></span>
             </div>
           </div>
         </div>
@@ -997,6 +1069,7 @@
               <h3>Stardust Spirits Maple Rum</h3>
               <div class="b-tag">As poured on the show</div>
               <p>Straight nines in The Russian Well to Hell.</p>
+              <div class="b-code">Listener code: <b>BYOB</b> — 10% off at stardustspirits.co.uk</div>
               <a class="btn btn-ghost btn-sm btn-bottle" href="https://stardustspirits.co.uk" target="_blank" rel="noopener sponsored">Get this bottle</a>
             </div>
             <div class="brand-card">
@@ -1025,6 +1098,7 @@
               <h3>Stardust Spirits Key Lime Pie Rum Liqueur</h3>
               <div class="b-tag">As poured on the show</div>
               <p>Straight eights in the Halloween Special — dessert in a glass, scored like it.</p>
+              <div class="b-code">Listener code: <b>BYOB</b> — 10% off at stardustspirits.co.uk</div>
               <a class="btn btn-ghost btn-sm btn-bottle" href="https://stardustspirits.co.uk" target="_blank" rel="noopener sponsored">Get this bottle</a>
             </div>
             <div class="brand-card">
@@ -1089,6 +1163,14 @@
               <div class="b-tag">Score not in the verified record</div>
               <p>Poured on the show. Its score isn&rsquo;t in the verified pour-scores record yet, so no score is shown rather than guessed.</p>
               <span class="b-nosite">Poured &amp; scored on the show — watch the episode for the verdict.</span>
+            </div>
+            <div class="brand-card">
+              <div class="b-score">Poured</div>
+              <h3>Pull The Pin</h3>
+              <div class="b-tag">Pour partner · Viewer deal</div>
+              <p>Poured on the show in the &ldquo;Can a Tick Bite Stop You Eating Meat?!&rdquo; episode. No score is listed for this one — but Pull The Pin set listeners up with a deal instead: 20% off everything in their store.</p>
+              <div class="b-code">Listener code: <b>BYOB20</b> — 20% off everything at pullthepinspirits.com</div>
+              <a class="btn btn-ghost btn-sm btn-bottle" href="https://pullthepinspirits.com" target="_blank" rel="noopener sponsored">Get this bottle</a>
             </div>
           </div>
 
@@ -1517,22 +1599,22 @@
     </div>
 
     <script>
-      // Copy the viewer discount code (any copy button on the page).
+      // Copy the viewer discount code (each copy button copies the code in its own box).
       (function () {
-        var codeEl = document.getElementById('deal-code');
-        var code = codeEl ? codeEl.textContent.trim() : '45HB10';
         document.querySelectorAll('[data-copy-code]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var wrap = btn.parentElement;
+            var codeEl = wrap ? wrap.querySelector('.code') : null;
+            var code = codeEl ? codeEl.textContent.trim() : '45HB10';
             var msg = wrap ? wrap.querySelector('[data-copy-msg]') : null;
-            function done() { if (msg) msg.textContent = 'Copied — 45HB10 is on your clipboard.'; }
+            function done() { if (msg) msg.textContent = 'Copied — ' + code + ' is on your clipboard.'; }
             function fallback() {
               var ta = document.createElement('textarea');
               ta.value = code;
               ta.style.position = 'fixed'; ta.style.opacity = '0';
               document.body.appendChild(ta); ta.select();
               try { document.execCommand('copy'); done(); }
-              catch (e) { if (msg) msg.textContent = 'Code is 45HB10 — type it in at checkout.'; }
+              catch (e) { if (msg) msg.textContent = 'Code is ' + code + ' — type it in at checkout.'; }
               document.body.removeChild(ta);
             }
             if (navigator.clipboard && navigator.clipboard.writeText) {
